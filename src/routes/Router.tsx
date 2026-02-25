@@ -6,6 +6,7 @@ const Layout = Loadable(lazy(() => import("../components/layout/Layout")));
 const Dashboard = Loadable(lazy(() => import("../views/dashboard/Dashboard")));
 const Sell = Loadable(lazy(() => import("../views/sell/Sell")));
 const Login = Loadable(lazy(() => import("../views/login/Login")));
+const ProductDetail = Loadable(lazy(()=>import("../views/productDetail/ProductDetails")));
 const Notfound = Loadable(
   lazy(() => import("../components/errorboundary/404"))
 );
@@ -15,7 +16,8 @@ const Router = [
     path: "/",
     element: <Layout />,
     children: [
-      { path: "/", element: <Navigate to="/dashboard" /> },
+      { path: "/", element: <Navigate to="/product" /> },
+      { path: "/product", exact: true, element: <ProductDetail /> },
       { path: "/dashboard", exact: true, element: <Dashboard /> },
       { path: "/sell", exact: true, element: <Sell /> },
       { path: "/login", exact: true, element: <Login /> },
